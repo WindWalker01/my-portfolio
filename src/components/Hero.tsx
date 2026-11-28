@@ -160,7 +160,7 @@ export default function Hero() {
             <a
               href={personal.resumePath}
               download
-              className="group border-gray-subtle text-gray-light hover:border-electric-blue/40 hover:text-electric-blue inline-flex items-center gap-2 rounded-full border px-6 py-3 font-medium transition-all hover:shadow-[0_0_20px_-4px_#00d4ff] active:scale-95"
+              className="group border-electric-blue text-electric-blue hover:bg-electric-blue inline-flex items-center gap-2 rounded-full border-2 px-6 py-3 font-medium transition-all hover:text-white hover:shadow-[0_0_20px_-4px_#315B91] active:scale-95"
             >
               <Download size={16} />
               Resume

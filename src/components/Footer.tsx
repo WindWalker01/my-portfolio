@@ -114,7 +114,7 @@ export default function Footer() {
             className="flex flex-col gap-3"
           >
             <div className="flex items-center gap-2.5">
-              <span className="font-mono text-xl font-semibold text-white">
+              <span className="text-electric-blue font-mono text-xl font-semibold">
                 ruzzel.dev
               </span>
               <span
