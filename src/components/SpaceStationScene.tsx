@@ -8,6 +8,16 @@ import {
 } from "@react-three/drei";
 import * as THREE from "three";
 
+// Keep in sync with the CSS theme
+const COLORS = {
+  background: "#F7F6F2",
+  primary: "#315B91",
+  primaryDim: "#264773",
+  text: "#1A1F26",
+  grayMuted: "#5F6673",
+  grayLight: "#4B5563",
+};
+
 function SpaceStationModel() {
   const groupRef = useRef<THREE.Group>(null);
   const { scene } = useGLTF("SpaceStation.glb");
@@ -59,7 +69,7 @@ function PrimitiveStation() {
           <mesh position={[0, 0, 0]}>
             <cylinderGeometry args={[0.8, 0.8, 1.8, 16]} />
             <meshStandardMaterial
-              color="#00d4ff"
+              color={COLORS.primary}
               metalness={0.6}
               roughness={0.3}
             />
@@ -68,8 +78,8 @@ function PrimitiveStation() {
           <mesh rotation={[Math.PI / 2, 0, 0]} position={[0, 0, 0]}>
             <torusGeometry args={[1.6, 0.08, 12, 32]} />
             <meshStandardMaterial
-              color="#00d4ff"
-              emissive="#00d4ff"
+              color={COLORS.primary}
+              emissive={COLORS.primary}
               emissiveIntensity={0.3}
             />
           </mesh>
@@ -77,7 +87,7 @@ function PrimitiveStation() {
           <mesh rotation={[Math.PI / 2, 0.4, 0]} position={[0, 0, 0]}>
             <torusGeometry args={[1.2, 0.06, 12, 32]} />
             <meshStandardMaterial
-              color="#f0f0f0"
+              color={COLORS.text}
               metalness={0.8}
               roughness={0.2}
             />
@@ -86,7 +96,7 @@ function PrimitiveStation() {
           <mesh position={[-2, 0, 0]}>
             <boxGeometry args={[1.2, 0.6, 0.04]} />
             <meshStandardMaterial
-              color="#1a3a5c"
+              color={COLORS.primaryDim}
               metalness={0.2}
               roughness={0.6}
             />
@@ -94,7 +104,7 @@ function PrimitiveStation() {
           <mesh position={[2, 0, 0]}>
             <boxGeometry args={[1.2, 0.6, 0.04]} />
             <meshStandardMaterial
-              color="#1a3a5c"
+              color={COLORS.primaryDim}
               metalness={0.2}
               roughness={0.6}
             />
@@ -102,22 +112,22 @@ function PrimitiveStation() {
           {/* Connector arms */}
           <mesh position={[-0.9, 0, 0]} rotation={[0, 0, Math.PI / 2]}>
             <cylinderGeometry args={[0.04, 0.04, 1.2, 8]} />
-            <meshStandardMaterial color="#555" />
+            <meshStandardMaterial color={COLORS.grayLight} />
           </mesh>
           <mesh position={[0.9, 0, 0]} rotation={[0, 0, Math.PI / 2]}>
             <cylinderGeometry args={[0.04, 0.04, 1.2, 8]} />
-            <meshStandardMaterial color="#555" />
+            <meshStandardMaterial color={COLORS.grayLight} />
           </mesh>
           {/* Antenna */}
           <mesh position={[0, 1.2, 0]}>
             <cylinderGeometry args={[0.02, 0.02, 0.6, 6]} />
-            <meshStandardMaterial color="#aaa" />
+            <meshStandardMaterial color={COLORS.grayMuted} />
           </mesh>
           <mesh position={[0, 1.5, 0]}>
             <sphereGeometry args={[0.08, 8, 8]} />
             <meshStandardMaterial
-              color="#00d4ff"
-              emissive="#00d4ff"
+              color={COLORS.primary}
+              emissive={COLORS.primary}
               emissiveIntensity={0.8}
             />
           </mesh>
@@ -130,15 +140,15 @@ function PrimitiveStation() {
 function Scene3D() {
   return (
     <>
-      <color attach="background" args={["#0a0a0a"]} />
+      <color attach="background" args={[COLORS.background]} />
       <ambientLight intensity={0.5} />
       <directionalLight position={[5, 5, 5]} intensity={1.5} />
       <directionalLight
         position={[-5, -3, 2]}
         intensity={0.5}
-        color="#00d4ff"
+        color={COLORS.primary}
       />
-      <pointLight position={[0, 3, 2]} intensity={0.8} color="#00d4ff" />
+      <pointLight position={[0, 3, 2]} intensity={0.8} color={COLORS.primary} />
       {/* <Environment background={false} preset="city" /> */}
 
       <Suspense fallback={<PrimitiveStation />}>
@@ -154,10 +164,13 @@ function Scene3D() {
         maxPolarAngle={Math.PI / 1.5}
       />
 
+      {/* Light background: darker areas get denser characters,
+          and the leading space keeps the background blank */}
       <AsciiRenderer
-        fgColor="#0088aa"
-        bgColor="#0a0a0a"
-        characters=".:-=+*#%@"
+        fgColor={COLORS.primary}
+        bgColor={COLORS.background}
+        characters=" .:-=+*#%@"
+        invert={false}
         resolution={0.15}
       />
     </>
@@ -182,7 +195,7 @@ export default function SpaceStationScene({
             x="50%"
             y="40%"
             textAnchor="middle"
-            fill="#00d4ff"
+            fill={COLORS.primary}
             fontSize="10"
             fontFamily="monospace"
           >
