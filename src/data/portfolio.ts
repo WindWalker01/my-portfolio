@@ -99,7 +99,7 @@ export const projects: Project[] = [
     title: "ArtForgeLab",
     description:
       "A full-stack Next.js and Supabase application that lets digital artists register and protect their work using blockchain-based proof-of-ownership, AI-powered plagiarism detection, and automated certificate generation. Built as a thesis project, it includes a complete DMCA-style reporting system and admin dashboard, demonstrating end-to-end product thinking from smart contracts to user-facing security features.",
-    tags: ["Three.js", "R3F", "TypeScript", "Zustand"],
+    tags: ["React", "Typescript", "NextJS", "Tailwind", "Supabase"],
     image: "artforgelab-banner.png",
     liveUrl: "artforgelab.vercel.app",
     repoUrl: "https://github.com/WindWalker01/ArtForgeLab",
@@ -108,7 +108,7 @@ export const projects: Project[] = [
     title: "BPSU Bulletin",
     description:
       "A content and announcement platform built for Bataan Peninsula State University, developed with PHP, MySQL, and Tailwind CSS as part of a student team project. It gives the university community a modern way to publish and engage with posts—complete with rich-text editing, Google login, comments, and admin moderation tools.",
-    tags: ["React", "D3.js", "WebSocket", "Tailwind"],
+    tags: ["PHP", "Javascript", "Tailwind", "MySQL"],
     image: "bpsu-bulletin-banner.png",
     liveUrl: "",
     repoUrl: "https://github.com/WindWalker01/BPSU-Bulletin",
@@ -117,7 +117,7 @@ export const projects: Project[] = [
     title: "Plantanim",
     description:
       "A React Native mobile app built as freelance work, designed to help small-scale farmers in Abucay, Bataan make better planting decisions through localized weather forecasts and farming recommendations. The app was developed to support the client's academic research, with a focus on making it genuinely usable for farmers with limited digital literacy.",
-    tags: ["Rust", "WebGPU", "TUI", "WASM"],
+    tags: ["React Native", "Tailwind", "Typescript"],
     image: "plantanim-banner.png",
     liveUrl: "",
     repoUrl: "https://github.com/WindWalker01/Plantanim",
@@ -219,24 +219,6 @@ export interface Experience {
 
 export const experiences: Experience[] = [
   {
-    company: "Freelance",
-    monogram: "FL",
-    title: "Freelance Software Developer",
-    employmentType: "Contract",
-    startDate: "2026",
-    endDate: "2026",
-    duration: "Project-based",
-    location: "Philippines",
-    workMode: "Remote",
-    highlights: [
-      "Designed and developed a custom mobile application tailored to the client's business requirements.",
-      "Collaborated directly with the client to gather requirements, iterate on feedback, and deliver requested features.",
-      "Implemented responsive user interfaces and application logic while maintaining code quality and performance.",
-      "Delivered the completed application within the agreed project scope and timeline.",
-    ],
-    tags: ["Mobile Development", "React Native", "Expo", "TypeScript"],
-  },
-  {
     company: "Yoonet Launchpad",
     monogram: "YL",
     title: "Launchpad Scholar",
@@ -253,7 +235,24 @@ export const experiences: Experience[] = [
     ],
     tags: ["Software Engineering", "Professional Development", "Mentorship"],
   },
-
+  {
+    company: "Freelance",
+    monogram: "FL",
+    title: "Freelance Software Developer",
+    employmentType: "Contract",
+    startDate: "2026",
+    endDate: "Present ",
+    duration: "Project-based",
+    location: "Philippines",
+    workMode: "Remote",
+    highlights: [
+      "Designed and developed a custom mobile application tailored to the client's business requirements.",
+      "Collaborated directly with the client to gather requirements, iterate on feedback, and deliver requested features.",
+      "Implemented responsive user interfaces and application logic while maintaining code quality and performance.",
+      "Delivered the completed application within the agreed project scope and timeline.",
+    ],
+    tags: ["Mobile Development", "React Native", "Expo", "TypeScript"],
+  },
   {
     company: "Home Credit × KadaKareer",
     monogram: "HC",
