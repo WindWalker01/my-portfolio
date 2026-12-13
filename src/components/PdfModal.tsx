@@ -26,13 +26,13 @@ export default function PdfModal({
   const [pageNumber, setPageNumber] = useState(1);
   const [loading, setLoading] = useState(true);
   const [pageWidth, setPageWidth] = useState(
-    typeof window !== "undefined" ? Math.min(800, window.innerWidth - 80) : 800,
+    typeof window !== "undefined" ? Math.min(800, window.innerWidth - 40) : 800,
   );
 
   // Update page width on resize
   useEffect(() => {
     const handleResize = () => {
-      setPageWidth(Math.min(800, window.innerWidth - 80));
+      setPageWidth(Math.min(800, window.innerWidth - 40));
     };
     window.addEventListener("resize", handleResize);
     return () => window.removeEventListener("resize", handleResize);
@@ -85,7 +85,7 @@ export default function PdfModal({
             exit={{ opacity: 0, scale: 0.95, y: 20 }}
             transition={{ duration: 0.25, ease: "easeOut" }}
             onClick={(e) => e.stopPropagation()}
-            className="bg-dark-card border-gray-subtle relative flex h-[90vh] w-full max-w-4xl flex-col overflow-hidden rounded-xl border shadow-2xl"
+            className="bg-dark-card border-gray-subtle relative flex max-h-[90vh] w-full max-w-4xl flex-col overflow-hidden rounded-xl border shadow-2xl"
           >
             {/* Header */}
             <div className="border-gray-subtle flex items-center justify-between border-b px-6 py-4">

@@ -42,7 +42,7 @@ export default function About() {
             viewport={{ once: true }}
             className="flex items-center justify-center"
           >
-            <div className="group border-gray-subtle bg-dark-card relative h-64 w-64 overflow-hidden rounded-2xl border md:h-80 md:w-80">
+            <div className="group border-gray-subtle bg-dark-card relative h-48 w-48 overflow-hidden rounded-2xl border md:h-80 md:w-80">
               <div className="flex h-full items-center justify-center">
                 <div className="text-center">
                   <div className="bg-electric-blue/10 text-electric-blue mx-auto flex h-24 w-24 items-center justify-center rounded-full text-4xl font-bold">

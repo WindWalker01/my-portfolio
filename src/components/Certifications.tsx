@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import { cn } from "@/lib/utils";
 import { Award, Loader2 } from "lucide-react";
 import { certifications } from "../data/portfolio";
 import {
@@ -105,7 +106,7 @@ export default function Certifications() {
           variants={container}
           className="relative mt-16"
         >
-          <DraggableCardContainer className="relative flex min-h-[600px] w-full items-center justify-center md:min-h-[700px]">
+          <DraggableCardContainer className="relative flex min-h-[400px] w-full items-center gap-x-4 overflow-x-auto px-4 snap-x snap-proximity md:justify-center md:overflow-visible md:gap-0 md:px-0 md:min-h-[700px]">
             <div
               ref={containerRef}
               className="absolute inset-0"
@@ -115,7 +116,13 @@ export default function Certifications() {
               <DraggableCardBody
                 key={cert.title}
                 containerRef={containerRef}
-                className={`bg-dark-card border-gray-subtle ${cardPositions[index].top} ${cardPositions[index].left} ${cardPositions[index].rotate} absolute flex min-h-52 w-64 cursor-grab flex-col overflow-hidden rounded-xl border shadow-xl active:cursor-grabbing sm:w-72`}
+                className={cn(
+                  "bg-dark-card border-gray-subtle flex flex-col overflow-hidden rounded-xl border shadow-xl active:cursor-grabbing relative w-[280px] shrink-0 snap-center min-h-52",
+                  cardPositions[index].top && `md:${cardPositions[index].top}`,
+                  cardPositions[index].left && `md:${cardPositions[index].left}`,
+                  cardPositions[index].rotate && `md:${cardPositions[index].rotate}`,
+                  "md:absolute md:w-64"
+                )}
                 onClick={() =>
                   setSelectedCert({
                     pdfPath: cert.pdfPath,

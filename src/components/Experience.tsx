@@ -66,7 +66,7 @@ function ExperienceNode({
         whileInView={{ opacity: 1, y: 0, x: 0 }}
         viewport={{ once: true, margin: "-60px" }}
         transition={{ duration: 0.5, delay: index * 0.12, ease: "easeOut" }}
-        className={`group relative ml-8 md:ml-0 md:w-[calc(50%-1.5rem)] ${
+        className={`group relative md:ml-0 md:w-[calc(50%-1.5rem)] ${
           index % 2 === 0 ? "md:mr-auto md:pr-6" : "md:ml-auto md:pl-6"
         }`}
       >
